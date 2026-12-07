@@ -49,6 +49,8 @@ nav.tabs .brand{font-family:var(--display);font-weight:800;letter-spacing:.08em;
 nav.tabs a{font-family:var(--display);font-weight:700;font-size:1.1rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-decoration:none;padding:13px 12px;white-space:nowrap;border-bottom:3px solid transparent}
 nav.tabs a:hover{color:var(--fg)}
 nav.tabs a[aria-current="true"]{color:var(--fg);border-bottom-color:var(--gold)}
+.media-trigger{margin-left:auto;font:700 .78rem var(--display);letter-spacing:.08em;text-transform:uppercase;background:rgba(255,197,77,.14);color:var(--gold);border:1px solid rgba(255,197,77,.4);border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap;transition:background .2s,transform .12s}
+.media-trigger:hover{background:rgba(255,197,77,.25);transform:translateY(-1px)}
 
 header.hero{padding-block:54px 18px}
 .eyebrow{display:inline-flex;gap:10px;align-items:center;font-family:var(--display);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-size:1.05rem}
@@ -82,8 +84,9 @@ section{padding-block:56px 6px;scroll-margin-top:60px}
 .seg button{border:0;background:transparent;color:var(--muted);font:600 .9rem var(--body);padding:7px 14px;cursor:pointer;border-radius:999px}
 .seg button[aria-pressed="true"]{background:var(--gold);color:#241800}
 
-.crest{display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:0}
+.crest{display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:0;position:relative}
 .crest svg,.crest img{width:100%;height:100%;display:block;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+.crest img.custom-logo{border-radius:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .tcard{--c:#888;--cg:rgba(255,255,255,.2);position:relative;background:linear-gradient(165deg,var(--surface2),var(--surface) 60%);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0;overflow:hidden;transform-style:preserve-3d;
   transition:box-shadow .25s,border-color .25s}
@@ -112,7 +115,6 @@ input::placeholder{color:var(--muted)}
 .pcard .ph{aspect-ratio:1/.92;position:relative;overflow:hidden}
 .pcard .ph svg{width:100%;height:100%;display:block}
 .pcard .ph img,.lot .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block;z-index:1;animation:fadeImg .3s ease-out}
-.pcard .ph img.cutout,.lot .av img.cutout{object-fit:contain;object-position:bottom center;padding-top:8px}
 @keyframes fadeImg{from{opacity:0}to{opacity:1}}
 .pcard .ph::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);transform:translateX(-120%)}
 .pcard:hover .ph::after{transform:translateX(120%);transition:transform .8s}
@@ -128,6 +130,7 @@ input::placeholder{color:var(--muted)}
 button.btn{font:700 1rem var(--body);border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:11px 20px;cursor:pointer;transition:transform .12s,background .2s}
 button.btn:hover:not(:disabled){transform:translateY(-1px)}
 button.btn.primary{background:linear-gradient(100deg,var(--gold),#ffdf91);color:#241800;border-color:transparent}
+button.btn.sm{font-size:.84rem;padding:7px 14px}
 button.btn:disabled{opacity:.4;cursor:not-allowed}
 .card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
 .sim{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
@@ -187,6 +190,16 @@ tr.fresh td{animation:fresh 1.6s ease-out}
 @keyframes fresh{from{background:rgba(255,197,77,.35)}to{background:transparent}}
 footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
 footer ul{padding-left:18px;margin:8px 0 0}
+
+/* Media Manager Drawer / Modal */
+.modal-backdrop{position:fixed;inset:0;z-index:50;background:rgba(3,6,15,.82);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop[hidden]{display:none}
+.modal{width:min(680px,100%);max-height:88vh;overflow:auto;background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--gold);border-radius:18px;padding:20px;box-shadow:0 24px 64px rgba(0,0,0,.7)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.dropzone{border:2px dashed rgba(255,197,77,.45);border-radius:12px;padding:18px;text-align:center;background:rgba(255,197,77,.05);cursor:pointer;transition:border-color .2s,background .2s;margin-bottom:14px}
+.dropzone:hover,.dropzone.drag{border-color:var(--gold);background:rgba(255,197,77,.12)}
+.mgr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:600px){.mgr-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -195,6 +208,7 @@ footer ul{padding-left:18px;margin:8px 0 0}
 
 <nav class="tabs" aria-label="Sections"><div class="wrap">
   <span class="brand">IPL 2027</span><a href="#teams">Teams</a><a href="#pool">Players</a><a href="#simulator">Mock auction</a><a href="#polls">Polls</a><a href="#live">Auction day</a>
+  <button type="button" class="media-trigger" id="openMediaMgr">+ Custom Logos &amp; Photos</button>
 </div></nav>
 
 <div class="wrap">
@@ -308,7 +322,7 @@ footer ul{padding-left:18px;margin:8px 0 0}
 </section>
 
 <footer>
-  <p>Figures as of 7 December 2026. Purses and slots are from the 17 November retention and release announcements, the player list is the 282-player shortlist released on 3 December. Team logos and player portraits load from public cricket archives with illustrated fallbacks. The mock auction is a game and does not predict real prices.</p>
+  <p>Figures as of 7 December 2026. Purses and slots are from the 17 November retention and release announcements, the player list is the 282-player shortlist released on 3 December. Team crests and player portraits are custom illustrated emblems and jersey avatars with support for custom PNG/JPG uploads. The mock auction is a game and does not predict real prices.</p>
   <ul>
     <li><a href="https://www.mykhel.com/cricket/ipl-2027-auction-purse-full-list-of-purse-remaining-squad-slots-for-all-10-teams-ahead-of-mini-auc-459295.html" target="_blank" rel="noopener">Purse, slots and overseas slots, myKhel</a></li>
     <li><a href="https://www.mykhel.com/cricket/ipl-2027-release-list-full-list-of-players-offloaded-by-teams-ahead-of-mini-auction-459303.html" target="_blank" rel="noopener">Released players, myKhel</a></li>
@@ -316,6 +330,42 @@ footer ul{padding-left:18px;margin:8px 0 0}
     <li><a href="https://www.businesstoday.in/sports/photo/ipl-2027-auction-on-16-december-which-teams-can-afford-to-break-rishabh-pants-rs27-crore-record-569130-2026-11-23" target="_blank" rel="noopener">Date, venue and start time, Business Today</a></li>
   </ul>
 </footer>
+</div>
+
+<!-- Custom Logos & Player Photos Manager -->
+<div class="modal-backdrop" id="mediaModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mediaTitle">
+    <div class="modal-head">
+      <h3 id="mediaTitle">Upload Custom Team Logos &amp; Player Photos</h3>
+      <button type="button" class="btn sm" id="closeMediaMgr">Done</button>
+    </div>
+    <p class="muted" style="font-size:.9rem;margin-bottom:12px">Select one or more local PNG/JPG/WebP files. Files named like <b>CSK.png</b>, <b>MI.png</b>, or <b>Ben Stokes.jpg</b> are matched automatically and saved locally so they work even offline or in sandboxed viewers.</p>
+    <div class="dropzone" id="bulkDrop">
+      <b>Click to choose image files (or drag &amp; drop multiple files here)</b>
+      <div class="muted" style="font-size:.82rem;margin-top:4px">Matches team codes (CSK, MI, RCB, KKR, SRH, DC, RR, PBKS, GT, LSG) &amp; player names</div>
+      <input type="file" id="bulkFiles" accept="image/*" multiple hidden>
+    </div>
+    <div class="mgr-grid">
+      <div class="card">
+        <h3 style="font-size:1.1rem;margin-bottom:8px">Single Team Logo</h3>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <select id="mgrTeamSel"></select>
+          <input type="file" id="mgrTeamFile" accept="image/*">
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1.1rem;margin-bottom:8px">Single Player Photo</h3>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <select id="mgrPlayerSel"></select>
+          <input type="file" id="mgrPlayerFile" accept="image/*">
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap">
+      <span class="note" id="mgrStatus" style="margin:0"></span>
+      <button type="button" class="btn sm" id="clearCustomMedia">Reset to built-in artwork</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -326,39 +376,46 @@ function el(tag,props,...kids){const n=document.createElement(tag);if(props)for(
 const hexRgba=(h,a)=>{const n=parseInt(h.slice(1),16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')'};
 function shade(h,p){const n=parseInt(h.slice(1),16);let r=n>>16&255,g=n>>8&255,b=n&255;const f=p<0?0:255,t=Math.abs(p);r=Math.round((f-r)*t+r);g=Math.round((f-g)*t+g);b=Math.round((f-b)*t+b);return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
 
-/* ---------- team logos & custom player image overrides ---------- */
-/* Replace or add local file paths here anytime (e.g. 'CSK': './logos/csk.png') */
-const TEAM_LOGOS={
-  MI:'https://documents.iplt20.com/ipl/MI/Logos/Logooutline/MIoutline.png',
-  DC:'https://documents.iplt20.com/ipl/DC/Logos/LogoOutline/DCoutline.png',
-  SRH:'https://documents.iplt20.com/ipl/SRH/Logos/Logooutline/SRHoutline.png',
-  KKR:'https://upload.wikimedia.org/wikipedia/en/thumb/4/4c/Kolkata_Knight_Riders_Logo.svg/500px-Kolkata_Knight_Riders_Logo.svg.png',
-  RCB:'https://documents.iplt20.com/ipl/RCB/Logos/Logooutline/RCBoutline.png',
-  CSK:'https://upload.wikimedia.org/wikipedia/en/thumb/2/2b/Chennai_Super_Kings_Logo.svg/500px-Chennai_Super_Kings_Logo.svg.png',
-  PBKS:'https://documents.iplt20.com/ipl/PBKS/Logos/Logooutline/PBKSoutline.png',
-  RR:'https://documents.iplt20.com/ipl/RR/Logos/RR_Logo.png',
-  GT:'https://upload.wikimedia.org/wikipedia/en/0/09/Gujarat_Titans_Logo.svg',
-  LSG:'' /* Resolved automatically via Wikipedia API below, or paste a local path here */
-};
+/* ---------- custom media storage (works 100% offline & inside CSP sandboxes) ---------- */
+const CUSTOM_LOGOS_KEY='ipl27_custom_logos_v1';
+const CUSTOM_PHOTOS_KEY='ipl27_custom_photos_v1';
+let customLogos={},customPhotos={};
+try{customLogos=JSON.parse(localStorage.getItem(CUSTOM_LOGOS_KEY)||'{}')}catch(e){}
+try{customPhotos=JSON.parse(localStorage.getItem(CUSTOM_PHOTOS_KEY)||'{}')}catch(e){}
+function saveCustomMedia(){
+  try{localStorage.setItem(CUSTOM_LOGOS_KEY,JSON.stringify(customLogos))}catch(e){}
+  try{localStorage.setItem(CUSTOM_PHOTOS_KEY,JSON.stringify(customPhotos))}catch(e){}
+}
 
-/* Optional manual overrides for any player (e.g. 'Ben Stokes': './players/ben-stokes.png') */
+/* Optional direct URLs or local paths (used when hosted over HTTP/HTTPS) */
+const TEAM_LOGOS={};
 const PLAYER_IMAGES={};
 
 /* ---------- data ---------- */
 const TEAMS=[
- {code:'LSG',name:'Lucknow Super Giants',wiki:'Lucknow_Super_Giants',purse:47.45,slots:7,os:3,col:'#1aa6d9',shape:'shield',orn:'chev'},
- {code:'KKR',name:'Kolkata Knight Riders',wiki:'Kolkata_Knight_Riders',purse:41.65,slots:8,os:3,col:'#6b3fc4',shape:'hex',orn:'star'},
- {code:'SRH',name:'Sunrisers Hyderabad',wiki:'Sunrisers_Hyderabad',purse:40.15,slots:7,os:3,col:'#f2701d',shape:'circle',orn:'rays'},
- {code:'DC',name:'Delhi Capitals',wiki:'Delhi_Capitals',purse:39.5,slots:9,os:4,col:'#2f6fe0',shape:'diamond',orn:'bar'},
- {code:'MI',name:'Mumbai Indians',wiki:'Mumbai_Indians',purse:32.6,slots:9,os:2,col:'#2a86d8',shape:'circle',orn:'rings'},
- {code:'CSK',name:'Chennai Super Kings',wiki:'Chennai_Super_Kings',purse:28.05,slots:6,os:2,col:'#f2b705',shape:'sq',orn:'chev'},
- {code:'RR',name:'Rajasthan Royals',wiki:'Rajasthan_Royals',purse:27.05,slots:6,os:3,col:'#e0488f',shape:'pent',orn:'bar'},
- {code:'PBKS',name:'Punjab Kings',wiki:'Punjab_Kings',purse:18.6,slots:6,os:2,col:'#e0303f',shape:'shield',orn:'stripes'},
- {code:'RCB',name:'Royal Challengers Bengaluru',wiki:'Royal_Challengers_Bengaluru',purse:14.15,slots:5,os:1,col:'#d11b2f',shape:'oct',orn:'bar'},
- {code:'GT',name:'Gujarat Titans',wiki:'Gujarat_Titans',purse:8.75,slots:3,os:2,col:'#3a5f9f',shape:'circle',orn:'bolt'}];
+ {code:'LSG',name:'Lucknow Super Giants',wiki:'Lucknow_Super_Giants',purse:47.45,slots:7,os:3,col:'#1aa6d9',col2:'#ff6b1a'},
+ {code:'KKR',name:'Kolkata Knight Riders',wiki:'Kolkata_Knight_Riders',purse:41.65,slots:8,os:3,col:'#5a2ea6',col2:'#f5c542'},
+ {code:'SRH',name:'Sunrisers Hyderabad',wiki:'Sunrisers_Hyderabad',purse:40.15,slots:7,os:3,col:'#f26522',col2:'#1b1b1b'},
+ {code:'DC',name:'Delhi Capitals',wiki:'Delhi_Capitals',purse:39.5,slots:9,os:4,col:'#1b5ec7',col2:'#e32636'},
+ {code:'MI',name:'Mumbai Indians',wiki:'Mumbai_Indians',purse:32.6,slots:9,os:2,col:'#004ba0',col2:'#d1ab3e'},
+ {code:'CSK',name:'Chennai Super Kings',wiki:'Chennai_Super_Kings',purse:28.05,slots:6,os:2,col:'#fdb913',col2:'#1d418c'},
+ {code:'RR',name:'Rajasthan Royals',wiki:'Rajasthan_Royals',purse:27.05,slots:6,os:3,col:'#ea1a85',col2:'#1b3b8c'},
+ {code:'PBKS',name:'Punjab Kings',wiki:'Punjab_Kings',purse:18.6,slots:6,os:2,col:'#dd1f2d',col2:'#d4af37'},
+ {code:'RCB',name:'Royal Challengers Bengaluru',wiki:'Royal_Challengers_Bengaluru',purse:14.15,slots:5,os:1,col:'#c8102e',col2:'#d4af37'},
+ {code:'GT',name:'Gujarat Titans',wiki:'Gujarat_Titans',purse:8.75,slots:3,os:2,col:'#1b2133',col2:'#d4af37'}];
 const TBY={};TEAMS.forEach(t=>TBY[t.code]=t);
 const NAT={IND:'India',NZ:'New Zealand',AUS:'Australia',SL:'Sri Lanka',WI:'West Indies',ENG:'England',SA:'South Africa',AFG:'Afghanistan',ZIM:'Zimbabwe'};
-const NC={IND:['#ff9933','#138808'],NZ:['#1c2433','#5b6a85'],AUS:['#f6c21b','#0b6b3a'],SL:['#1b3a8a','#f0a500'],WI:['#7a0f2e','#e0b84a'],ENG:['#c8102e','#1d2b5a'],SA:['#0b7a3b','#f2c200'],AFG:['#0b5fa5','#a11d2b'],ZIM:['#1c8a3b','#c0392b']};
+const NC={
+  IND:['#0d47a1','#ff7b00','#ffffff'],
+  NZ:['#11151c','#4b586e','#d9e2ec'],
+  AUS:['#f5b800','#0b6e3b','#ffffff'],
+  SL:['#143482','#f2a900','#7a1628'],
+  WI:['#6e1029','#e3b448','#ffffff'],
+  ENG:['#162854','#c8102e','#ffffff'],
+  SA:['#0b7a3b','#f2c200','#ffffff'],
+  AFG:['#0c579c','#b81d2c','#1e824c'],
+  ZIM:['#c0272d','#1b7a38','#f5c211']
+};
 const ROLE={BAT:'Batter',AR:'All-rounder',WK:'Keeper',BOWL:'Bowler'};
 const RAW=`Bevon Jacobs|NZ|BAT|200
 Daryl Mitchell|NZ|BAT|200
@@ -440,151 +497,346 @@ const PLAYERS=RAW.split('\n').map(l=>{const a=l.split('|');return{name:a[0],nat:
 const fmtL=l=>l>=100?'₹'+(l/100).toFixed(2)+' cr':'₹'+l+' L';
 const crore=l=>'₹'+(l/100).toFixed(2)+' cr';
 
-/* ---------- artwork & live image loaders (logos + player portraits) ---------- */
-const PATHS={shield:'M32 4 L56 12 V32 C56 46 46 56 32 60 C18 56 8 46 8 32 V12 Z',hex:'M32 4 L56 18 V46 L32 60 L8 46 V18 Z',diamond:'M32 3 L61 32 L32 61 L3 32 Z',oct:'M20 4H44L60 20V44L44 60H20L4 44V20Z',pent:'M32 4 L60 24 L50 58 H14 L4 24 Z'};
-function shapeEl(t,fill,extra){const s=t.shape;
-  if(s==='circle')return '<circle cx="32" cy="32" r="28" fill="'+fill+'" '+extra+'/>';
-  if(s==='sq')return '<rect x="5" y="5" width="54" height="54" rx="15" fill="'+fill+'" '+extra+'/>';
-  return '<path d="'+PATHS[s]+'" fill="'+fill+'" '+extra+'/>'}
-function ornEl(o,c){const f='fill="'+c+'" opacity=".38"';
-  if(o==='bar')return '<rect x="8" y="41" width="48" height="8" '+f+'/>';
-  if(o==='chev')return '<path d="M10 20 L32 36 L54 20 L54 29 L32 46 L10 29Z" '+f+'/>';
-  if(o==='rings')return '<circle cx="32" cy="32" r="19" fill="none" stroke="'+c+'" stroke-width="3" opacity=".45"/><circle cx="32" cy="32" r="11" fill="none" stroke="'+c+'" stroke-width="3" opacity=".45"/>';
-  if(o==='bolt')return '<path d="M37 6 L19 36 H30 L26 58 L47 27 H35 Z" '+f+'/>';
-  if(o==='star')return '<path d="M32 8 L38 25 L56 25 L42 35 L47 52 L32 42 L17 52 L22 35 L8 25 L26 25Z" '+f+'/>';
-  if(o==='rays')return '<g stroke="'+c+'" stroke-width="3" opacity=".42" stroke-linecap="round"><path d="M32 6V16M32 48V58M6 32H16M48 32H58M13 13L20 20M44 44L51 51M51 13L44 20M20 44L13 51"/></g>';
-  return '<rect x="14" y="8" width="7" height="48" '+f+'/><rect x="28" y="8" width="7" height="48" '+f+'/><rect x="42" y="8" width="7" height="48" '+f+'/>'}
-
+/* ---------- Bespoke IPL Franchise Emblems (Self-contained SVG + Custom Upload Support) ---------- */
 function crestSvg(code){
-  const t=TBY[code],fs=code.length>3?14:code.length===3?17:20;
-  return '<svg viewBox="0 0 64 64" role="img" aria-label="'+t.name+' badge">'+shapeEl(t,shade(t.col,-.45),'')+
-   '<g transform="translate(32 32) scale(.84) translate(-32 -32)">'+shapeEl(t,t.col,'')+ornEl(t.orn,shade(t.col,.6))+'</g>'+
-   '<text x="32" y="'+(32+fs*.36)+'" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="'+fs+'" fill="#fff" stroke="rgba(0,0,0,.35)" stroke-width="2" paint-order="stroke">'+code+'</text></svg>';
-}
-
-/* Resolve missing team logo (like LSG) via Wikipedia summary API and cache it */
-const teamLogoPromises={};
-function resolveTeamLogo(code){
-  if(TEAM_LOGOS[code])return Promise.resolve(TEAM_LOGOS[code]);
-  if(teamLogoPromises[code])return teamLogoPromises[code];
   const t=TBY[code];
-  teamLogoPromises[code]=fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t.wiki))
-    .then(r=>r.ok?r.json():null)
-    .then(d=>{
-      const url=(d&&d.originalimage&&d.originalimage.source)||(d&&d.thumbnail&&d.thumbnail.source)||'';
-      if(url)TEAM_LOGOS[code]=url;
-      return url;
-    }).catch(()=>'');
-  return teamLogoPromises[code];
-}
-
-function attachLogoImg(span,code,url){
-  const t=TBY[code];
-  const img=document.createElement('img');
-  img.alt=t.name+' logo';
-  img.loading='lazy';
-  img.referrerPolicy='no-referrer';
-  img.onload=()=>{span.replaceChildren(img)};
-  img.onerror=()=>{span.innerHTML=crestSvg(code)};
-  img.src=url;
+  const emblems={
+    CSK:`<svg viewBox="0 0 80 80" role="img" aria-label="Chennai Super Kings emblem">
+      <defs><radialGradient id="gCSK" cx=".5" cy=".35" r=".7"><stop offset="0%" stop-color="#ffe45e"/><stop offset="100%" stop-color="#e59a00"/></radialGradient></defs>
+      <path d="M40 4 L70 16 V40 C70 58 56 70 40 76 C24 70 10 58 10 40 V16 Z" fill="#1d418c" stroke="#ffe45e" stroke-width="3"/>
+      <path d="M40 9 L65 19 V39 C65 54 53 65 40 70 C27 65 15 54 15 39 V19 Z" fill="url(#gCSK)"/>
+      <path d="M27 21 L32 14 L40 20 L48 14 L53 21 Z" fill="#1d418c"/>
+      <path d="M26 34 C26 24 54 24 54 34 C54 43 47 48 40 48 C33 48 26 43 26 34 Z" fill="#1d418c" opacity=".9"/>
+      <circle cx="35" cy="33" r="2" fill="#ffe45e"/><circle cx="45" cy="33" r="2" fill="#ffe45e"/>
+      <path d="M35 40 L40 43 L45 40" stroke="#ffe45e" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <rect x="18" y="49" width="44" height="15" rx="4" fill="#1d418c"/>
+      <text x="40" y="60.5" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="13.5" letter-spacing="1" fill="#ffe45e">CSK</text>
+    </svg>`,
+    MI:`<svg viewBox="0 0 80 80" role="img" aria-label="Mumbai Indians emblem">
+      <defs><radialGradient id="gMI" cx=".5" cy=".35" r=".7"><stop offset="0%" stop-color="#1976d2"/><stop offset="100%" stop-color="#002b6b"/></radialGradient></defs>
+      <circle cx="40" cy="40" r="36" fill="url(#gMI)" stroke="#e5be53" stroke-width="3.5"/>
+      <g stroke="#4fc3f7" stroke-width="2.6" stroke-linecap="round" opacity=".85">
+        <path d="M40 8 L45 20 M56 12 L53 24 M68 24 L58 31 M72 40 L60 43 M68 56 L56 53 M56 68 L49 58 M40 72 L37 60 M24 68 L27 56 M12 56 L22 49 M8 40 L20 37 M12 24 L24 27 M24 12 L31 22"/>
+      </g>
+      <circle cx="40" cy="40" r="19" fill="#00337c" stroke="#e5be53" stroke-width="2.5"/>
+      <text x="40" y="46" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="20" letter-spacing="1" fill="#ffffff">MI</text>
+    </svg>`,
+    RCB:`<svg viewBox="0 0 80 80" role="img" aria-label="Royal Challengers Bengaluru emblem">
+      <defs><linearGradient id="gRCB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e31837"/><stop offset="100%" stop-color="#7a0618"/></linearGradient></defs>
+      <path d="M40 4 L68 15 V41 C68 58 55 70 40 76 C25 70 12 58 12 41 V15 Z" fill="#141414" stroke="#e5be53" stroke-width="3"/>
+      <path d="M40 9 L63 18 V40 C63 54 52 65 40 70 C28 65 17 54 17 40 V18 Z" fill="url(#gRCB)"/>
+      <path d="M29 20 L34 13 L40 19 L46 13 L51 20 Z" fill="#e5be53"/>
+      <path d="M32 45 C29 36 33 25 41 24 C48 24 52 31 48 39 C45 43 44 46 46 49 H34 Z" fill="#e5be53"/>
+      <rect x="19" y="50" width="42" height="15" rx="4" fill="#141414" stroke="#e5be53" stroke-width="1.2"/>
+      <text x="40" y="61.5" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="13.5" letter-spacing="1" fill="#e5be53">RCB</text>
+    </svg>`,
+    KKR:`<svg viewBox="0 0 80 80" role="img" aria-label="Kolkata Knight Riders emblem">
+      <defs><linearGradient id="gKKR" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5d2d9c"/><stop offset="100%" stop-color="#2b1055"/></linearGradient></defs>
+      <path d="M40 4 L69 18 V47 C69 61 56 71 40 76 C24 71 11 61 11 47 V18 Z" fill="url(#gKKR)" stroke="#f5c542" stroke-width="3"/>
+      <path d="M26 23 L33 14 L40 21 L47 14 L54 23 L50 44 L40 49 L30 44 Z" fill="#f5c542" opacity=".92"/>
+      <path d="M31 30 H49 L45 42 L40 45 L35 42 Z" fill="#2b1055"/>
+      <rect x="18" y="49" width="44" height="15" rx="4" fill="#1d093b" stroke="#f5c542" stroke-width="1.2"/>
+      <text x="40" y="60.5" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="13.5" letter-spacing="1" fill="#f5c542">KKR</text>
+    </svg>`,
+    SRH:`<svg viewBox="0 0 80 80" role="img" aria-label="Sunrisers Hyderabad emblem">
+      <defs><radialGradient id="gSRH" cx=".5" cy=".35" r=".7"><stop offset="0%" stop-color="#ff8c24"/><stop offset="100%" stop-color="#c93b00"/></radialGradient></defs>
+      <circle cx="40" cy="40" r="36" fill="#161616" stroke="#ff7b1c" stroke-width="3"/>
+      <circle cx="40" cy="36" r="24" fill="url(#gSRH)"/>
+      <path d="M16 42 Q28 24 40 34 Q52 24 64 42 Q52 36 40 43 Q28 36 16 42 Z" fill="#161616"/>
+      <path d="M22 30 Q31 18 40 27 Q49 18 58 30" stroke="#ffe066" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <rect x="18" y="49" width="44" height="15" rx="4" fill="#161616" stroke="#ff7b1c" stroke-width="1.3"/>
+      <text x="40" y="60.5" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="13.5" letter-spacing="1" fill="#ff9e40">SRH</text>
+    </svg>`,
+    DC:`<svg viewBox="0 0 80 80" role="img" aria-label="Delhi Capitals emblem">
+      <defs><linearGradient id="gDC" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#102a6b"/></linearGradient></defs>
+      <path d="M40 4 L69 17 V44 C69 60 56 70 40 76 C24 70 11 60 11 44 V17 Z" fill="url(#gDC)" stroke="#ef233c" stroke-width="3"/>
+      <path d="M18 24 L35 33 L24 44 Z" fill="#ef233c"/><path d="M62 24 L45 33 L56 44 Z" fill="#ef233c"/>
+      <polygon points="40,14 43,21 50,21 44,26 46,33 40,29 34,33 36,26 30,21 37,21" fill="#ffffff"/>
+      <rect x="20" y="48" width="40" height="16" rx="4" fill="#ef233c"/>
+      <text x="40" y="60.5" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="15" letter-spacing="1" fill="#ffffff">DC</text>
+    </svg>`,
+    RR:`<svg viewBox="0 0 80 80" role="img" aria-label="Rajasthan Royals emblem">
+      <defs><linearGradient id="gRR" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f72585"/><stop offset="100%" stop-color="#9d0b54"/></linearGradient></defs>
+      <circle cx="40" cy="40" r="36" fill="#142864" stroke="#f72585" stroke-width="3.5"/>
+      <circle cx="40" cy="40" r="29" fill="url(#gRR)" stroke="#ffd166" stroke-width="1.8"/>
+      <path d="M25 27 L31 17 L40 25 L49 17 L55 27 Z" fill="#ffd166"/>
+      <text x="40" y="52" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="22" letter-spacing="1" fill="#ffffff">RR</text>
+    </svg>`,
+    PBKS:`<svg viewBox="0 0 80 80" role="img" aria-label="Punjab Kings emblem">
+      <defs><linearGradient id="gPBKS" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ed1b24"/><stop offset="100%" stop-color="#8f0b12"/></linearGradient></defs>
+      <path d="M40 4 L68 16 V42 C68 58 55 70 40 76 C25 70 12 58 12 42 V16 Z" fill="url(#gPBKS)" stroke="#e5be53" stroke-width="3"/>
+      <path d="M28 21 L34 14 L40 20 L46 14 L52 21 Z" fill="#e5be53"/>
+      <path d="M27 33 C27 24 53 24 53 33 C53 41 47 46 40 46 C33 46 27 41 27 33 Z" fill="#e5be53" opacity=".92"/>
+      <rect x="17" y="49" width="46" height="15" rx="4" fill="#18181b" stroke="#e5be53" stroke-width="1.2"/>
+      <text x="40" y="60.5" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="13" letter-spacing=".8" fill="#e5be53">PBKS</text>
+    </svg>`,
+    GT:`<svg viewBox="0 0 80 80" role="img" aria-label="Gujarat Titans emblem">
+      <defs><linearGradient id="gGT" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#223052"/><stop offset="100%" stop-color="#0d1324"/></linearGradient></defs>
+      <path d="M40 4 L70 24 L58 68 H22 L10 24 Z" fill="url(#gGT)" stroke="#e5be53" stroke-width="3"/>
+      <path d="M44 13 L27 41 H39 L35 61 L54 33 H42 Z" fill="#e5be53" opacity=".88"/>
+      <rect x="20" y="48" width="40" height="15" rx="4" fill="#0d1324" stroke="#e5be53" stroke-width="1.3"/>
+      <text x="40" y="59.5" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="14" letter-spacing="1" fill="#ffffff">GT</text>
+    </svg>`,
+    LSG:`<svg viewBox="0 0 80 80" role="img" aria-label="Lucknow Super Giants emblem">
+      <defs><linearGradient id="gLSG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00a8e8"/><stop offset="100%" stop-color="#00509d"/></linearGradient></defs>
+      <circle cx="40" cy="40" r="36" fill="url(#gLSG)" stroke="#ff6b1a" stroke-width="3"/>
+      <path d="M13 33 Q27 23 40 31 Q53 23 67 33 Q54 36 40 35 Q26 36 13 33 Z" fill="#ff6b1a"/>
+      <path d="M18 40 Q30 33 40 38 Q50 33 62 40" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <rect x="18" y="48" width="44" height="15" rx="4" fill="#002952" stroke="#ff6b1a" stroke-width="1.2"/>
+      <text x="40" y="59.5" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="13.5" letter-spacing="1" fill="#ffffff">LSG</text>
+    </svg>`
+  };
+  return emblems[code]||`<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="36" fill="${t.col}"/><text x="40" y="46" text-anchor="middle" fill="#fff" font-weight="800">${code}</text></svg>`;
 }
 
 function crest(code,size){
+  const t=TBY[code];
   const s=el('span',{class:'crest',style:'width:'+size+'px;height:'+size+'px'});
-  s.innerHTML=crestSvg(code);
-  const direct=TEAM_LOGOS[code];
-  if(direct)attachLogoImg(s,code,direct);
-  else resolveTeamLogo(code).then(url=>{if(url)attachLogoImg(s,code,url)});
+  const customUrl=customLogos[code]||TEAM_LOGOS[code];
+  if(customUrl){
+    const img=document.createElement('img');
+    img.src=customUrl;
+    img.alt=t.name+' logo';
+    img.className='custom-logo';
+    img.onerror=()=>{s.innerHTML=crestSvg(code)};
+    s.append(img);
+  }else{
+    s.innerHTML=crestSvg(code);
+  }
   return s;
 }
 
-/* Player image cache & queue (fetches real player cutouts/portraits with SVG fallback) */
-const PHOTO_CACHE_KEY='ipl27_player_photos_v1';
-let photoCache={};
-try{photoCache=JSON.parse(localStorage.getItem(PHOTO_CACHE_KEY)||'{}')}catch(e){}
-function savePhotoCache(){try{localStorage.setItem(PHOTO_CACHE_KEY,JSON.stringify(photoCache))}catch(e){}}
+/* ---------- Individualized Player Jersey & Portrait Renderer ---------- */
+const SKIN_BY_NAT={
+  IND:['#d69e72','#c6885c','#b5764c'],
+  SL:['#b87a50','#a66a42','#c4865a'],
+  WI:['#7d4a32','#693b26','#8f563c'],
+  AFG:['#dfb088','#cfa078','#c29068'],
+  ZIM:['#75442e','#633724','#875138'],
+  SA:['#f0cbb0','#e2b494','#8a5338'],
+  ENG:['#f4d2ba','#ecc3a6','#e3b394'],
+  AUS:['#f3cfb6','#e8be9e','#dca986'],
+  NZ:['#f2ceb5','#e5ba9c','#c9936e']
+};
+const HAIR_BY_NAT={
+  IND:['#171921','#222530'],
+  SL:['#14161d','#1f222b'],
+  WI:['#141418','#262329'],
+  AFG:['#171921','#242731'],
+  ZIM:['#151519','#222026'],
+  SA:['#3b2a1e','#5c4028','#1b1d24'],
+  ENG:['#4a3321','#7a4b2a','#2c221b'],
+  AUS:['#5e4328','#8c6638','#38291d'],
+  NZ:['#3d2b1f','#241e1a','#63472e']
+};
 
-const photoInflight={};
-const photoQueue=[];
-let activePhotoFetches=0;
-function pumpPhotoQueue(){
-  while(activePhotoFetches<6&&photoQueue.length){
-    const job=photoQueue.shift();
-    activePhotoFetches++;
-    job().finally(()=>{activePhotoFetches--;pumpPhotoQueue()});
+/* Recognizable styling hints for marquee players */
+const PLAYER_LOOKS={
+  'Ben Stokes':{skin:'#f3cbb2',hair:'#b85d28',hairStyle:'crop',beard:'full'},
+  'Trent Boult':{skin:'#f0c9b0',hair:'#4a3423',hairStyle:'swept',beard:'stubble'},
+  'Wanindu Hasaranga':{skin:'#b5764c',hair:'#161820',hairStyle:'curly',beard:'full'},
+  'Rachin Ravindra':{skin:'#d49b72',hair:'#181a22',hairStyle:'curly',beard:'none'},
+  'Daryl Mitchell':{skin:'#efd0b8',hair:'#5a422c',hairStyle:'crop',beard:'full'},
+  'Jake Fraser-McGurk':{skin:'#f5d3bc',hair:'#c9a255',hairStyle:'swept',beard:'none'},
+  'Matheesha Pathirana':{skin:'#b3744a',hair:'#161820',hairStyle:'curly',beard:'stubble'},
+  'Anrich Nortje':{skin:'#f2ccb4',hair:'#5c422c',hairStyle:'swept',beard:'stache'},
+  'Shimron Hetmyer':{skin:'#7c4931',hair:'#d49b35',hairStyle:'fade',beard:'goatee'},
+  'Deepak Chahar':{skin:'#d8a074',hair:'#181a22',hairStyle:'swept',beard:'full'},
+  'Avesh Khan':{skin:'#cfa078',hair:'#181a22',hairStyle:'fade',beard:'full'},
+  'Umran Malik':{skin:'#d9a67c',hair:'#181a22',hairStyle:'swept',beard:'full'},
+  'Mohammad Nabi':{skin:'#cfa078',hair:'#1e2028',hairStyle:'crop',beard:'full'},
+  'Reece Topley':{skin:'#f3d1ba',hair:'#6e4f32',hairStyle:'swept',beard:'stubble'},
+  'Gerald Coetzee':{skin:'#f1ccb4',hair:'#4d3624',hairStyle:'swept',beard:'stubble'},
+  'Spencer Johnson':{skin:'#f2ceb6',hair:'#59412b',hairStyle:'swept',beard:'stubble'},
+  'Fazalhaq Farooqi':{skin:'#d4a27a',hair:'#181a22',hairStyle:'fade',beard:'full'},
+  'Mujeeb Ur Rahman':{skin:'#cfa078',hair:'#181a22',hairStyle:'crop',beard:'full'},
+  'Shai Hope':{skin:'#7a4730',hair:'#18181e',hairStyle:'fade',beard:'goatee'},
+  'Kusal Mendis':{skin:'#b87a50',hair:'#181a22',hairStyle:'swept',beard:'stubble'}
+};
+
+function hashStr(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+
+function playerSvg(p){
+  const h=hashStr(p.name);
+  const c=NC[p.nat]||['#1e3a8a','#f59e0b','#ffffff'];
+  const look=PLAYER_LOOKS[p.name]||{};
+  const skins=SKIN_BY_NAT[p.nat]||SKIN_BY_NAT.IND;
+  const hairs=HAIR_BY_NAT[p.nat]||HAIR_BY_NAT.IND;
+  const skin=look.skin||skins[h%skins.length];
+  const hair=look.hair||hairs[(h>>3)%hairs.length];
+  const hairStyle=look.hairStyle||['swept','crop','fade','curly'][(h>>5)%4];
+  const beard=look.beard||['stubble','full','goatee','none'][(h>>7)%4];
+  const uid='pl_'+h.toString(36);
+
+  let hairPath='';
+  if(hairStyle==='curly'){
+    hairPath=`<path d="M39 40 C36 22 46 15 60 15 C74 15 84 22 81 40 C79 31 71 27 60 27 C49 27 41 31 39 40 Z" fill="${hair}"/>
+              <circle cx="44" cy="23" r="6" fill="${hair}"/><circle cx="54" cy="19" r="7" fill="${hair}"/><circle cx="66" cy="19" r="7" fill="${hair}"/><circle cx="76" cy="23" r="6" fill="${hair}"/>`;
+  }else if(hairStyle==='swept'){
+    hairPath=`<path d="M40 41 C39 21 53 16 68 18 C78 20 82 28 80 41 C76 31 68 28 58 28 C49 28 43 32 40 41 Z" fill="${hair}"/>`;
+  }else if(hairStyle==='fade'){
+    hairPath=`<path d="M41 36 C42 21 50 18 60 18 C70 18 78 21 79 36 C75 29 68 27 60 27 C52 27 45 29 41 36 Z" fill="${hair}"/>`;
+  }else{
+    hairPath=`<path d="M40 39 C40 20 80 20 80 39 C75 30 67 28 60 28 C53 28 45 30 40 39 Z" fill="${hair}"/>`;
   }
-}
 
-async function fetchPlayerPhoto(name){
-  if(PLAYER_IMAGES[name])return{url:PLAYER_IMAGES[name],cutout:false};
-  if(photoCache[name]!==undefined)return photoCache[name];
+  let beardPath='';
+  if(beard==='full'){
+    beardPath=`<path d="M43 44 C43 57 50 63 60 63 C70 63 77 57 77 44 C75 51 69 54 60 54 C51 54 45 51 43 44 Z" fill="${hair}" opacity=".88"/>
+               <path d="M53 51 Q60 49 67 51" stroke="${hair}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  }else if(beard==='goatee'){
+    beardPath=`<path d="M53 52 Q60 49 67 52 M55 56 Q60 62 65 56" stroke="${hair}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  }else if(beard==='stache'){
+    beardPath=`<path d="M51 51 Q60 47 69 51" stroke="${hair}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+  }else if(beard==='stubble'){
+    beardPath=`<path d="M44 46 C45 56 51 62 60 62 C69 62 75 56 76 46" stroke="${hair}" stroke-width="2.5" fill="none" opacity=".35"/>`;
+  }
 
-  /* 1. Try TheSportsDB (provides transparent PNG cutouts & headshots for cricketers) */
-  try{
-    const r=await fetch('https://www.thesportsdb.com/api/v1/json/3/searchplayers.php?p='+encodeURIComponent(name));
-    if(r.ok){
-      const d=await r.json();
-      const list=(d&&d.player)||[];
-      const match=list.find(x=>(x.strSport||'').toLowerCase()==='cricket')||list[0];
-      if(match){
-        if(match.strCutout){
-          const res={url:match.strCutout,cutout:true};
-          photoCache[name]=res;savePhotoCache();return res;
-        }
-        if(match.strThumb){
-          const res={url:match.strThumb,cutout:false};
-          photoCache[name]=res;savePhotoCache();return res;
-        }
-      }
-    }
-  }catch(e){}
-
-  /* 2. Fallback to Wikipedia REST summary thumbnail */
-  try{
-    const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(name.replace(/ /g,'_')));
-    if(r.ok){
-      const d=await r.json();
-      const url=(d&&d.thumbnail&&d.thumbnail.source)||'';
-      if(url){
-        const res={url,cutout:false};
-        photoCache[name]=res;savePhotoCache();return res;
-      }
-    }
-  }catch(e){}
-
-  photoCache[name]=null;
-  savePhotoCache();
-  return null;
-}
-
-function resolvePlayerPhoto(name){
-  if(PLAYER_IMAGES[name])return Promise.resolve({url:PLAYER_IMAGES[name],cutout:false});
-  if(photoCache[name]!==undefined)return Promise.resolve(photoCache[name]);
-  if(photoInflight[name])return photoInflight[name];
-  photoInflight[name]=new Promise(resolve=>{
-    photoQueue.push(()=>fetchPlayerPhoto(name).then(resolve));
-    pumpPhotoQueue();
-  });
-  return photoInflight[name];
+  return `<svg viewBox="0 0 120 110" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${p.name.replace(/"/g,'')} portrait">
+    <defs>
+      <linearGradient id="${uid}_bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c[0]}"/><stop offset="100%" stop-color="${shade(c[0],-.45)}"/></linearGradient>
+      <radialGradient id="${uid}_glow" cx=".5" cy=".32" r=".65"><stop offset="0%" stop-color="${c[1]}" stop-opacity=".42"/><stop offset="100%" stop-color="#000" stop-opacity=".35"/></radialGradient>
+    </defs>
+    <rect width="120" height="110" fill="url(#${uid}_bg)"/>
+    <rect width="120" height="110" fill="url(#${uid}_glow)"/>
+    <circle cx="60" cy="42" r="34" fill="none" stroke="${c[1]}" stroke-width="1" opacity=".28"/>
+    <!-- Neck & Jersey -->
+    <rect x="52" y="56" width="16" height="16" rx="6" fill="${shade(skin,-.12)}"/>
+    <path d="M16 112 C19 80 39 69 60 69 C81 69 101 80 104 112 Z" fill="${c[0]}"/>
+    <path d="M16 112 C21 88 32 76 43 72 L36 112 Z" fill="${c[1]}" opacity=".9"/>
+    <path d="M104 112 C99 88 88 76 77 72 L84 112 Z" fill="${c[1]}" opacity=".9"/>
+    <path d="M44 70 L60 88 L76 70 L71 67 L60 79 L49 67 Z" fill="${c[2]}" opacity=".95"/>
+    <text x="60" y="102" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="11" letter-spacing="1.5" fill="${c[2]}" opacity=".85">${p.nat}</text>
+    <!-- Head & Facial Features -->
+    <ellipse cx="42" cy="44" rx="2.8" ry="4.5" fill="${shade(skin,-.1)}"/>
+    <ellipse cx="78" cy="44" rx="2.8" ry="4.5" fill="${shade(skin,-.1)}"/>
+    <path d="M42 38 C42 23 78 23 78 38 C78 53 71 62 60 62 C49 62 42 53 42 38 Z" fill="${skin}"/>
+    <path d="M49 38 Q53 36.5 56 38 M64 38 Q67 36.5 71 38" stroke="${hair}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <circle cx="53" cy="41.5" r="1.7" fill="#181a20"/><circle cx="67" cy="41.5" r="1.7" fill="#181a20"/>
+    <path d="M60 42 L58.5 47.5 L61.5 47.5" stroke="${shade(skin,-.22)}" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    <path d="M55 53.5 Q60 56 65 53.5" stroke="${shade(skin,-.28)}" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    ${beardPath}
+    ${hairPath}
+  </svg>`;
 }
 
 let avN=0;
 function portrait(p){
-  const id='av'+(avN++),c=NC[p.nat];
+  avN++;
   const s=el('span',{style:'position:relative;display:block;width:100%;height:100%'});
-  s.innerHTML='<svg viewBox="0 0 120 110" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Portrait of '+p.name.replace(/"/g,'')+'"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient><radialGradient id="'+id+'s" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="rgba(255,255,255,.28)"/><stop offset="1" stop-color="rgba(0,0,0,.45)"/></radialGradient></defs><rect width="120" height="110" fill="url(#'+id+')"/><rect width="120" height="110" fill="url(#'+id+'s)"/><circle cx="60" cy="44" r="19" fill="#f4e3d1"/><path d="M18 112 C20 82 40 70 60 70 C80 70 100 82 102 112Z" fill="'+shade(c[0],-.2)+'"/><path d="M44 72 L60 90 L76 72 C70 69 66 68 60 68 C54 68 50 69 44 72Z" fill="'+shade(c[1],.15)+'"/><path d="M41 38 C41 22 79 22 79 38 C74 31 66 29 60 29 C54 29 46 31 41 38Z" fill="#1b1f2a"/></svg>';
-  resolvePlayerPhoto(p.name).then(res=>{
-    if(!res||!res.url)return;
+  const customUrl=customPhotos[p.name]||PLAYER_IMAGES[p.name];
+  if(customUrl){
     const img=document.createElement('img');
+    img.src=customUrl;
     img.alt=p.name;
-    img.loading='lazy';
-    img.referrerPolicy='no-referrer';
-    if(res.cutout)img.className='cutout';
-    img.onload=()=>{if(s.isConnected)s.append(img)};
-    img.src=res.url;
-  });
+    img.onerror=()=>{s.innerHTML=playerSvg(p)};
+    s.append(img);
+  }else{
+    s.innerHTML=playerSvg(p);
+  }
   return s;
 }
+
+/* ---------- Custom Logos & Photos Upload Manager ---------- */
+function compressImageFile(file,maxDim=320){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      const img=new Image();
+      img.onload=()=>{
+        const scale=Math.min(1,maxDim/Math.max(img.width,img.height));
+        const w=Math.max(1,Math.round(img.width*scale));
+        const h=Math.max(1,Math.round(img.height*scale));
+        const cv=document.createElement('canvas');
+        cv.width=w;cv.height=h;
+        const ctx=cv.getContext('2d');
+        ctx.drawImage(img,0,0,w,h);
+        const isPng=file.type==='image/png'||file.type==='image/webp';
+        resolve(cv.toDataURL(isPng?'image/png':'image/jpeg',0.86));
+      };
+      img.onerror=reject;
+      img.src=ev.target.result;
+    };
+    reader.onerror=reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function normKey(s){return s.toLowerCase().replace(/\.[^.]+$/,'').replace(/[^a-z0-9]/g,'')}
+
+function refreshAllVisuals(){
+  renderMarquee();
+  renderTeams();
+  renderPool();
+  updatePick();
+  if(sim.on&&sim.cur)$('#lotAv').replaceChildren(portrait(sim.cur.p));
+  renderLive();
+}
+
+async function handleBulkFiles(fileList){
+  const files=[...fileList];
+  if(!files.length)return;
+  let matchedTeams=0,matchedPlayers=0,unmatched=[];
+  for(const f of files){
+    const stem=normKey(f.name);
+    const team=TEAMS.find(t=>normKey(t.code)===stem||normKey(t.name)===stem);
+    const player=PLAYERS.find(p=>normKey(p.name)===stem);
+    if(team){
+      customLogos[team.code]=await compressImageFile(f,240);
+      matchedTeams++;
+    }else if(player){
+      customPhotos[player.name]=await compressImageFile(f,340);
+      matchedPlayers++;
+    }else{
+      unmatched.push(f.name);
+    }
+  }
+  saveCustomMedia();
+  refreshAllVisuals();
+  const parts=[];
+  if(matchedTeams)parts.push(matchedTeams+' team logo'+(matchedTeams>1?'s':''));
+  if(matchedPlayers)parts.push(matchedPlayers+' player photo'+(matchedPlayers>1?'s':''));
+  let msg=parts.length?'Updated '+parts.join(' and ')+'.':'No filenames matched automatically.';
+  if(unmatched.length)msg+=' Unmatched: '+unmatched.slice(0,3).join(', ')+(unmatched.length>3?'…':'')+' (use the dropdowns below).';
+  $('#mgrStatus').textContent=msg;
+}
+
+(function initMediaManager(){
+  const modal=$('#mediaModal');
+  TEAMS.forEach(t=>$('#mgrTeamSel').append(el('option',{value:t.code},t.code+' — '+t.name)));
+  PLAYERS.forEach(p=>$('#mgrPlayerSel').append(el('option',{value:p.name},p.name)));
+  $('#openMediaMgr').addEventListener('click',()=>{modal.hidden=false});
+  $('#closeMediaMgr').addEventListener('click',()=>{modal.hidden=true});
+  modal.addEventListener('click',e=>{if(e.target===modal)modal.hidden=true});
+
+  const drop=$('#bulkDrop'),inp=$('#bulkFiles');
+  drop.addEventListener('click',()=>inp.click());
+  inp.addEventListener('change',e=>{handleBulkFiles(e.target.files);inp.value=''});
+  drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('drag')});
+  drop.addEventListener('dragleave',()=>drop.classList.remove('drag'));
+  drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('drag');handleBulkFiles(e.dataTransfer.files)});
+
+  $('#mgrTeamFile').addEventListener('change',async e=>{
+    const f=e.target.files[0];if(!f)return;
+    const code=$('#mgrTeamSel').value;
+    customLogos[code]=await compressImageFile(f,240);
+    saveCustomMedia();refreshAllVisuals();
+    $('#mgrStatus').textContent='Updated logo for '+TBY[code].name+'.';
+    e.target.value='';
+  });
+  $('#mgrPlayerFile').addEventListener('change',async e=>{
+    const f=e.target.files[0];if(!f)return;
+    const name=$('#mgrPlayerSel').value;
+    customPhotos[name]=await compressImageFile(f,340);
+    saveCustomMedia();refreshAllVisuals();
+    $('#mgrStatus').textContent='Updated photo for '+name+'.';
+    e.target.value='';
+  });
+  $('#clearCustomMedia').addEventListener('click',()=>{
+    customLogos={};customPhotos={};saveCustomMedia();refreshAllVisuals();
+    $('#mgrStatus').textContent='Reset all logos and player portraits to built-in artwork.';
+  });
+})();
 
 /* ---------- hero: countdown, count-up, marquee ---------- */
 const TARGET=new Date('2026-12-16T11:00:00+05:30').getTime();
@@ -608,8 +860,11 @@ if('IntersectionObserver' in window){
   const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.setAttribute('aria-current',String(a.getAttribute('href')==='#'+e.target.id)))}}),{rootMargin:'-45% 0px -50% 0px'});
   secs.forEach(s=>so.observe(s));
 }
-(function(){const items=TEAMS.map(t=>el('div',{class:'mi'},crest(t.code,34),el('span',null,t.code),el('small',null,'₹'+t.purse.toFixed(2)+' cr')));
-  $('#track').replaceChildren(...items,...TEAMS.map(t=>el('div',{class:'mi'},crest(t.code,34),el('span',null,t.code),el('small',null,'₹'+t.purse.toFixed(2)+' cr'))))})();
+function renderMarquee(){
+  const items=TEAMS.map(t=>el('div',{class:'mi'},crest(t.code,34),el('span',null,t.code),el('small',null,'₹'+t.purse.toFixed(2)+' cr')));
+  $('#track').replaceChildren(...items,...TEAMS.map(t=>el('div',{class:'mi'},crest(t.code,34),el('span',null,t.code),el('small',null,'₹'+t.purse.toFixed(2)+' cr'))));
+}
+renderMarquee();
 
 /* ---------- teams ---------- */
 let sortKey='purse';
@@ -622,7 +877,7 @@ function renderTeams(){
   const val={purse:t=>t.purse,slots:t=>t.slots,per}[sortKey];
   const arr=TEAMS.slice().sort((a,b)=>val(b)-val(a));
   $('#teamGrid').replaceChildren(...arr.map((t,i)=>{const c=el('div',{class:'tcard',style:'--c:'+t.col+';--cg:'+hexRgba(t.col,.38)+';--i:'+i},
-    el('div',{class:'team-top'},crest(t.code,56),el('div',{class:'nm'},t.name)),
+    el('div',{class:'team-top'},crest(t.code,58),el('div',{class:'nm'},t.name)),
     el('div',{class:'purse'},'₹'+t.purse.toFixed(2),el('small',null,'cr')),
     el('div',{class:'bar'},el('i',{style:'width:'+(t.purse/47.45*100).toFixed(1)+'%'})),
     el('div',{class:'stats'},el('div',null,el('b',null,t.slots),'slots'),el('div',null,el('b',null,t.os),'overseas'),el('div',null,el('b',null,per(t).toFixed(2)),'cr per slot')));tilt(c);return c}));
@@ -646,7 +901,7 @@ function renderPool(){
 /* ---------- mock auction ---------- */
 const sim={on:false,fast:false};
 TEAMS.forEach(t=>$('#simTeam').append(el('option',{value:t.code},t.name)));
-function updatePick(){$('#simPick').replaceChildren(crest($('#simTeam').value,44))}
+function updatePick(){$('#simPick').replaceChildren(crest($('#simTeam').value,46))}
 $('#simTeam').addEventListener('change',updatePick);updatePick();
 const inc=b=>b<100?5:b<200?10:b<500?20:25;
 const canBid=(code,amt,p)=>{const t=sim.teams[code];return t.slots>0&&(p.nat==='IND'||t.os>0)&&t.purse-amt>=30*(t.slots-1)};
